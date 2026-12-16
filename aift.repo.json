@@ -3,11 +3,12 @@
   "name": "TheMindofAll",
   "layer": "consciousness",
   "role": "consciousness, metaphysics, and unified theory layer",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/TheMindofAll",
+  "workspacePath": "${AIFT_WORKSPACE}/TheMindofAll",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
@@ -19,5 +20,67 @@
     "inspectable": true,
     "sovereignByDefault": true,
     "aiBehindProviderInterfaces": true
+  },
+  "module": {
+    "id": "federation:module:aift.mind",
+    "kind": "research-models",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.mind.model-manifest.validate"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": [
+        {
+          "name": "GitHub Actions",
+          "kind": "ci",
+          "purpose": "hosted verification; the same gates run locally",
+          "required": false
+        }
+      ]
+    },
+    "lifecycle": {
+      "verify": "python3 scripts/validate_manifest.py"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "python3",
+          "version": ">=3.11"
+        }
+      ],
+      "network": "none",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "full",
+      "detail": "Manifest validation is local."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }
