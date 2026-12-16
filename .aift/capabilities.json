@@ -1,6 +1,6 @@
 {
   "repo": "TheMindofAll",
-  "path": "/data/data/com.termux/files/home/AIFT/TheMindofAll",
+  "path": "${AIFT_WORKSPACE}/TheMindofAll",
   "capabilities": [
     {
       "name": "status",
